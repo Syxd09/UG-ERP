@@ -245,18 +245,18 @@ export function InvoiceDocument({ data, id = "printable-invoice-sheet" }: Invoic
   const company = data.companySnapshot || {
     name: "Ultimate Graphics",
     legalName: "Ultimate Graphics Signage & Fabrication",
-    tagline: "Signage • Printing • Branding • Fabrication",
+    tagline: "Signage • Billboards • Vehicle Stickers • LED Displays • Painting • Flex & Vinyl Printing",
     gstin: "29AABCU9603R1ZM",
     state: "Karnataka",
     stateCode: "29",
     email: "billing@ultimategraphics.com",
-    phone: "+91 98860 12345",
+    phone: "80500 93019",
     website: "https://ultimategraphics.com",
-    address: "Plot 42, 3rd Phase, Peenya Industrial Area",
+    address: "Shop no, 1, Avalahali anjanpura post, Avalahalii, JP Nagar 9th Phase, J. P. Nagar",
     city: "Bengaluru",
-    pincode: "560058",
-    logoUrl: "/logos/main-logo-light-bg.png",
-    symbolLogoUrl: "/logos/symbol-logo.jpeg",
+    pincode: "560108",
+    logoUrl: "/logos/main-logo.png",
+    symbolLogoUrl: "/logos/symbol-logo.png",
   };
 
   const bank = data.bankSnapshot || {
@@ -333,34 +333,26 @@ export function InvoiceDocument({ data, id = "printable-invoice-sheet" }: Invoic
                 <>
                   <div className="flex justify-between items-start pb-4 border-b border-slate-200">
                     <div>
-                      {/* Authentic Brand Header with Circular Monogram & Official High-Contrast Logo */}
-                      <div className="flex items-center gap-3.5 mb-2">
-                        <div className="w-12 h-12 overflow-hidden border border-slate-900 shrink-0 bg-slate-950 flex items-center justify-center">
+                      {/* Authentic Brand Header with Official Transparent Logo */}
+                      <div className="flex items-center gap-3.5 mb-2.5">
+                        <div className="h-11 flex items-center">
                           <Image
-                            src="/logos/symbol-logo.jpeg"
-                            alt="UG Emblem"
-                            width={48}
-                            height={48}
+                            src="/logos/main-logo.png"
+                            alt="Ultimate Graphics Logo"
+                            width={160}
+                            height={44}
                             unoptimized
                             priority
-                            className="w-full h-full object-cover"
+                            className="h-11 w-auto object-contain"
                           />
                         </div>
 
-                        <div>
-                          <div className="h-9 flex items-center">
-                            <Image
-                              src="/logos/main-logo-light-bg.png"
-                              alt="Ultimate Graphics"
-                              width={180}
-                              height={44}
-                              unoptimized
-                              priority
-                              className="h-9 w-auto object-contain"
-                            />
+                        <div className="border-l border-slate-300 pl-3">
+                          <div className="text-[12px] font-black tracking-tight text-slate-950 uppercase">
+                            Ultimate Graphics
                           </div>
-                          <div className="text-[9px] font-bold tracking-widest text-slate-600 uppercase mt-0.5">
-                            Architectural Signage • CNC & Laser Cutting • Fleet Branding
+                          <div className="text-[8.5px] font-bold tracking-wider text-slate-600 uppercase mt-0.5">
+                            Signage • Billboards • Vehicle Stickers • LED Displays • Painting • Printing
                           </div>
                         </div>
                       </div>
@@ -441,6 +433,10 @@ export function InvoiceDocument({ data, id = "printable-invoice-sheet" }: Invoic
                           <span className="text-slate-900 font-bold">
                             {data.placeOfSupplyState} ({data.placeOfSupplyCode})
                           </span>
+                        </div>
+                        <div className="flex justify-end gap-3 text-[10px]">
+                          <span className="text-slate-500">Reverse Charge (RCM):</span>
+                          <span className="text-slate-900 font-bold">No</span>
                         </div>
                       </div>
                     </div>
@@ -524,14 +520,14 @@ export function InvoiceDocument({ data, id = "printable-invoice-sheet" }: Invoic
                    ========================================================= */
                 <div className="pb-3 mb-3 border-b border-slate-200 flex justify-between items-center">
                   <div className="flex items-center gap-3">
-                    <div className="w-10 h-10 overflow-hidden border border-slate-900 shrink-0 bg-slate-950 flex items-center justify-center">
+                    <div className="h-8 flex items-center shrink-0">
                       <Image
-                        src="/logos/symbol-logo.jpeg"
-                        alt="UG Emblem"
-                        width={40}
-                        height={40}
+                        src="/logos/main-logo.png"
+                        alt="UG Logo"
+                        width={100}
+                        height={28}
                         unoptimized
-                        className="w-full h-full object-cover"
+                        className="h-8 w-auto object-contain"
                       />
                     </div>
                     <div>
@@ -887,14 +883,17 @@ export function InvoiceDocument({ data, id = "printable-invoice-sheet" }: Invoic
                     </div>
                   </div>
 
-                  {/* TERMS AND CONDITIONS */}
+                  {/* STATUTORY DECLARATION & TERMS AND CONDITIONS */}
                   <div className="pt-2 border-t border-slate-200 text-[9px] text-slate-500 leading-relaxed avoid-break">
+                    <div className="p-2 bg-slate-50 border border-slate-200 rounded text-[8.5px] text-slate-600 mb-2">
+                      <span className="font-bold text-slate-800">GST Statutory Declaration:</span> Certified that the particulars given above are true and correct, the amount indicated represents the price actually charged, and there is no flow of additional consideration directly or indirectly from the buyer.
+                    </div>
                     <div className="font-bold text-slate-700 uppercase tracking-wider mb-0.5">
                       Terms & Commercial Conditions:
                     </div>
                     <div className="whitespace-pre-line text-slate-600">
                       {data.termsAndConditions ||
-                        "1. Goods/Services once delivered & accepted cannot be returned.\n2. Warranty on LED modules and power supplies: 1 Year against manufacturing defects.\n3. All disputes are subject to local judicial jurisdiction."}
+                        "1. Goods/Services once delivered & accepted cannot be returned.\n2. Warranty on LED modules and power supplies: 1 Year against manufacturing defects.\n3. All disputes are subject to Bengaluru judicial jurisdiction."}
                     </div>
                   </div>
                 </div>
@@ -905,7 +904,7 @@ export function InvoiceDocument({ data, id = "printable-invoice-sheet" }: Invoic
                 PAGE FOOTER ACCENT BAR
                 ========================================================= */}
             <div className="pt-3 mt-auto border-t border-slate-200 text-center text-[10px] text-slate-400 flex items-center justify-between">
-              <span>Ultimate Graphics • Architectural Signage, CNC Fabrication & Commercial Print</span>
+              <span>Ultimate Graphics • Signage • Billboards • Vehicle Stickers • LED Displays • Painting • Flex & Vinyl</span>
               <span className="font-semibold text-slate-600">
                 Sheet {page.pageNumber} of {totalPages}
               </span>

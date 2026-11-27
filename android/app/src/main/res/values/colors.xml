@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="primary">#0F172A</color>
+    <color name="primary_dark">#020617</color>
+    <color name="accent_cyan">#06B6D4</color>
+    <color name="accent_rose">#F43F5E</color>
+    <color name="accent_orange">#FB923C</color>
+    <color name="background">#F8FAFC</color>
+    <color name="white">#FFFFFF</color>
+    <color name="text_slate">#334155</color>
+</resources>

@@ -17,6 +17,12 @@ import {
   Check,
   AlertCircle,
   Sparkles,
+  Smartphone,
+  Download,
+  ShieldCheck,
+  Printer,
+  Share2,
+  Zap,
 } from "lucide-react";
 
 export default function SettingsPage() {
@@ -27,17 +33,17 @@ export default function SettingsPage() {
   const [companyForm, setCompanyForm] = useState({
     name: "Ultimate Graphics",
     legalName: "Ultimate Graphics Signage & Fabrication",
-    tagline: "Signage • Printing • Branding • Fabrication",
+    tagline: "Signage • Billboards • Vehicle Stickers • LED Displays • Painting • Flex & Vinyl Printing",
     gstin: "29AABCU9603R1ZM",
     pan: "AABCU9603R",
     state: "Karnataka",
     stateCode: "29",
     email: "billing@ultimategraphics.com",
-    phone: "+91 98860 12345",
+    phone: "80500 93019",
     website: "https://ultimategraphics.com",
-    address: "Plot 42, 3rd Phase, Peenya Industrial Area",
+    address: "Shop no, 1, Avalahali anjanpura post, Avalahalii, JP Nagar 9th Phase, J. P. Nagar",
     city: "Bengaluru",
-    pincode: "560058",
+    pincode: "560108",
   });
 
   const [bankForm, setBankForm] = useState({
@@ -197,6 +203,71 @@ export default function SettingsPage() {
           </div>
         )}
 
+        {/* MOBILE APP DOWNLOAD SECTION */}
+        <div className="relative overflow-hidden rounded-2xl bg-gradient-to-br from-slate-950 via-slate-900 to-slate-950 text-white p-6 sm:p-8 border border-slate-800 shadow-xl">
+          <div className="absolute top-0 right-0 w-96 h-96 bg-gradient-to-bl from-cyan-500/10 via-rose-500/10 to-transparent rounded-full blur-3xl pointer-events-none" />
+          <div className="relative z-10 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6">
+            <div className="flex items-start gap-5">
+              <div className="w-14 h-14 rounded-2xl bg-slate-900 border border-slate-800 p-2 flex items-center justify-center shrink-0 shadow-lg shadow-cyan-950/40">
+                <Image
+                  src="/logos/symbol-logo.png"
+                  alt="UG App Emblem"
+                  width={48}
+                  height={48}
+                  className="w-full h-full object-contain"
+                />
+              </div>
+
+              <div className="space-y-1.5 max-w-2xl">
+                <div className="flex flex-wrap items-center gap-2.5">
+                  <span className="text-lg sm:text-xl font-black tracking-tight text-white">
+                    Ultimate Graphics Mobile App
+                  </span>
+                  <span className="px-2 py-0.5 rounded-full text-[10px] font-extrabold uppercase tracking-wider bg-cyan-500/20 text-cyan-400 border border-cyan-500/30">
+                    Android APK (v1.0.0)
+                  </span>
+                  <span className="px-2 py-0.5 rounded-full text-[10px] font-bold text-slate-400 bg-white/5">
+                    4.8 MB
+                  </span>
+                </div>
+                <p className="text-xs sm:text-sm text-slate-300 leading-relaxed">
+                  Make identical desktop-format quotations & GST tax invoices anywhere from your phone.
+                  Includes native 1-tap Print / Save-as-PDF, instant WhatsApp sharing, and camera uploads for site inspections.
+                </p>
+
+                <div className="pt-2 grid grid-cols-1 sm:grid-cols-3 gap-3 text-[11px] text-slate-400">
+                  <div className="flex items-center gap-1.5">
+                    <Printer className="w-3.5 h-3.5 text-cyan-400 shrink-0" />
+                    <span>Native A4 PDF & Print</span>
+                  </div>
+                  <div className="flex items-center gap-1.5">
+                    <Share2 className="w-3.5 h-3.5 text-rose-400 shrink-0" />
+                    <span>WhatsApp Bill Share</span>
+                  </div>
+                  <div className="flex items-center gap-1.5">
+                    <ShieldCheck className="w-3.5 h-3.5 text-emerald-400 shrink-0" />
+                    <span>100% GST Compliant</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div className="flex flex-col sm:flex-row lg:flex-col items-stretch gap-2.5 w-full lg:w-auto shrink-0">
+              <a
+                href="/downloads/UG-ERP.apk"
+                download="Ultimate-Graphics-ERP.apk"
+                className="inline-flex items-center justify-center gap-2.5 px-6 py-3 rounded-xl bg-gradient-to-r from-cyan-500 via-rose-500 to-orange-500 text-white font-bold text-sm shadow-lg hover:opacity-95 transition-all transform hover:scale-[1.02] active:scale-[0.98] text-center"
+              >
+                <Download className="w-4 h-4" />
+                <span>Download Android APK</span>
+              </a>
+              <span className="text-[10px] text-center text-slate-400">
+                Compatible with all Android phones (7.0+)
+              </span>
+            </div>
+          </div>
+        </div>
+
         <form onSubmit={handleSave} className="space-y-6">
           {/* SECTION 1: BRAND IDENTITY & LOGOS */}
           <Card className="border-slate-200 shadow-sm">
@@ -230,17 +301,17 @@ export default function SettingsPage() {
                   <div className="text-[10px] font-bold text-slate-400 uppercase tracking-wider mb-3">
                     Official Circular Favicon / Monogram
                   </div>
-                  <div className="p-2 bg-white rounded-full shadow-sm">
+                  <div className="p-2 bg-slate-950 rounded-full shadow-sm">
                     <Image
-                      src="/logos/symbol-logo.jpeg"
+                      src="/logos/symbol-logo.png"
                       alt="Ultimate Graphics Circular Monogram"
                       width={48}
                       height={48}
-                      className="h-12 w-12 rounded-full object-cover"
+                      className="h-12 w-12 rounded-full object-contain"
                     />
                   </div>
                   <span className="text-[11px] text-slate-400 mt-2 font-mono">
-                    /logos/symbol-logo.jpeg
+                    /logos/symbol-logo.png
                   </span>
                 </div>
               </div>

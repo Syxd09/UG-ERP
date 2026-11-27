@@ -1,0 +1,7 @@
+<resources>
+    <string name="app_name">Ultimate Graphics ERP</string>
+    <string name="app_server_url">https://ug-erp.vercel.app</string>
+    <string name="offline_title">Connection Lost</string>
+    <string name="offline_message">Please check your internet connection to continue using Ultimate Graphics ERP.</string>
+    <string name="retry">Retry Connection</string>
+</resources>

@@ -67,24 +67,20 @@ export default function LoginPage() {
         {/* Brand Header */}
         <div className="text-center mb-8">
           <div className="inline-flex items-center gap-3 p-3 rounded-2xl bg-slate-900 border border-slate-800 shadow-2xl mb-4">
-            <div className="w-10 h-10 rounded-xl overflow-hidden bg-slate-950 border border-slate-800 shrink-0 flex items-center justify-center">
+            <div className="w-10 h-10 rounded-xl overflow-hidden bg-slate-950 border border-slate-800 shrink-0 flex items-center justify-center p-1">
               <Image
-                src="/logos/symbol-logo.jpeg"
+                src="/logos/main-logo-dark-bg.png"
                 alt="UG Emblem"
-                width={40}
-                height={40}
+                width={36}
+                height={36}
                 unoptimized
-                className="w-full h-full object-cover"
+                className="w-full h-full object-contain"
               />
             </div>
-            <Image
-              src="/logos/main-logo.png"
-              alt="Ultimate Graphics"
-              width={160}
-              height={40}
-              priority
-              className="h-8 w-auto object-contain brightness-105"
-            />
+            <div className="text-left pr-2">
+              <div className="text-sm font-black tracking-wider text-white uppercase">Ultimate Graphics</div>
+              <div className="text-[9px] font-bold tracking-widest text-cyan-400 uppercase">Signage & Fabrication</div>
+            </div>
           </div>
           <h1 className="text-2xl font-bold text-white tracking-tight">
             Billing Management System

@@ -16,6 +16,8 @@ import {
   Settings,
   ChevronDown,
   Sparkles,
+  Smartphone,
+  Download,
 } from "lucide-react";
 import { useState } from "react";
 import { cn } from "@/lib/utils";
@@ -63,13 +65,13 @@ export function Sidebar() {
       {/* Brand Header */}
       <div className="h-16 px-5 border-b border-slate-800 flex items-center justify-between bg-slate-950/40">
         <Link href="/dashboard" className="flex items-center gap-2.5 group">
-          <div className="relative w-8 h-8 rounded-lg overflow-hidden flex items-center justify-center bg-white shadow-sm ring-1 ring-white/10 group-hover:scale-105 transition-transform">
+          <div className="relative w-8 h-8 rounded-lg overflow-hidden flex items-center justify-center bg-slate-950 shadow-sm ring-1 ring-white/10 group-hover:scale-105 transition-transform p-0.5">
             <Image
-              src="/logos/symbol-logo.jpeg"
+              src="/logos/main-logo-dark-bg.png"
               alt="UG Logo"
               width={32}
               height={32}
-              className="object-cover"
+              className="object-contain"
             />
           </div>
           <div>
@@ -178,17 +180,30 @@ export function Sidebar() {
         })}
       </div>
 
-      {/* Brand Accent Footer Card */}
+      {/* Mobile App Download Card */}
       <div className="p-3 border-t border-slate-800 bg-slate-950/30">
-        <div className="p-3 rounded-lg bg-gradient-to-br from-slate-900 via-slate-850 to-slate-900 border border-slate-800 text-xs">
-          <div className="flex items-center gap-1.5 text-white font-semibold mb-1">
-            <Sparkles className="w-3.5 h-3.5 text-amber-400" />
-            <span>16 Years of Craft</span>
+        <a
+          href="/downloads/UG-ERP.apk"
+          download="Ultimate-Graphics-ERP.apk"
+          className="group block p-2.5 rounded-lg bg-gradient-to-br from-slate-900 to-slate-950 border border-slate-800 hover:border-cyan-500/50 transition-all text-xs"
+        >
+          <div className="flex items-center justify-between mb-1">
+            <div className="flex items-center gap-1.5 text-white font-semibold">
+              <Smartphone className="w-3.5 h-3.5 text-cyan-400" />
+              <span>Android App</span>
+            </div>
+            <span className="text-[9px] px-1.5 py-0.5 rounded bg-cyan-500/20 text-cyan-300 font-mono font-bold">
+              APK
+            </span>
           </div>
-          <p className="text-[11px] text-slate-400 leading-relaxed">
-            Architectural Signage, CNC & Laser Cutting
+          <p className="text-[10px] text-slate-400 leading-tight mb-2">
+            Create bills on-the-go with native print & WhatsApp.
           </p>
-        </div>
+          <div className="flex items-center gap-1 text-[10px] text-cyan-400 font-bold group-hover:translate-x-0.5 transition-transform">
+            <Download className="w-3 h-3" />
+            <span>Download APK (4.8MB)</span>
+          </div>
+        </a>
       </div>
     </aside>
   );
