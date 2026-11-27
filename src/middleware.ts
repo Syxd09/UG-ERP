@@ -10,6 +10,7 @@ export async function middleware(req: NextRequest) {
   if (
     pathname.startsWith("/_next") ||
     pathname.startsWith("/logos") ||
+    pathname.startsWith("/downloads") ||
     pathname.startsWith("/api/auth") ||
     pathname.startsWith("/api/share") ||
     pathname.startsWith("/share") ||
@@ -65,8 +66,9 @@ export const config = {
      * Match all request paths except for:
      * - _next/static (static files)
      * - _next/image (image optimization files)
+     * - downloads (APK and static files)
      * - favicon.ico (favicon file)
      */
-    "/((?!_next/static|_next/image|favicon.ico).*)",
+    "/((?!_next/static|_next/image|favicon.ico|downloads).*)",
   ],
 };
