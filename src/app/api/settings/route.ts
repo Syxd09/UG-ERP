@@ -11,17 +11,17 @@ const defaultCompanyProfile = {
   tagline: "Signage • Printing • Branding • Fabrication • Billboards • LED Displays",
   description:
     "We specialize in creating high-quality and durable solutions for all your branding and advertising needs. Our services include custom vehicle stickers that enhance the look of personal or commercial vehicles, eye-catching billboards designed to leave a lasting impression, and signage boards with LED displays to ensure your message shines day and night, as well as vibrant flex printing and versatile vinyl printing for decals, wraps, and creative displays. With cutting-edge technology and skilled craftsmanship, we bring your vision to life, ensuring outstanding results for both indoor and outdoor applications.",
-  gstin: "29AABCU9603R1ZM",
-  pan: "AABCU9603R",
+  gstin: "29GHPPS9111C1ZW",
+  pan: "GSPPS9111C",
   state: "Karnataka",
   stateCode: "29",
-  email: "billing@ultimategraphics.com",
-  phone: "80500 93019",
+  email: "ultimategraphics74@gmail.com",
+  phone: "+918050093019",
   website: "https://ultimategraphics.com",
-  address: "Shop no, 1, Avalahali anjanpura post, Avalahalii, JP Nagar 9th Phase, J. P. Nagar",
+  address: "GROUND FLOOR NO.150/1 ANJANAPURA MAIN ROAD JP NAGAR 9TH PHASE",
   city: "Bengaluru",
   pincode: "560108",
-  logoUrl: "/logos/main-logo.png",
+  logoUrl: "/logos/bill-lockup-logo.png",
   symbolLogoUrl: "/logos/symbol-logo.png",
   bankAccounts: [
     {

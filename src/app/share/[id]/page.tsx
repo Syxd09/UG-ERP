@@ -301,8 +301,8 @@ export default function PublicShareInvoicePage({
           </div>
           <div>
             Need assistance? Email{" "}
-            <a href="mailto:billing@ultimategraphics.com" className="text-cyan-400 underline">
-              billing@ultimategraphics.com
+            <a href="mailto:ultimategraphics74@gmail.com" className="text-cyan-400 underline">
+              ultimategraphics74@gmail.com
             </a>
           </div>
         </div>

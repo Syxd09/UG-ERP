@@ -246,17 +246,18 @@ export function InvoiceDocument({ data, id = "printable-invoice-sheet" }: Invoic
     name: "Ultimate Graphics",
     legalName: "Ultimate Graphics Signage & Fabrication",
     tagline: "Signage • Printing • Branding • Fabrication • Billboards • LED Displays",
-    gstin: "29AABCU9603R1ZM",
+    gstin: "29GHPPS9111C1ZW",
+    pan: "GSPPS9111C",
     state: "Karnataka",
     stateCode: "29",
-    email: "billing@ultimategraphics.com",
-    phone: "80500 93019",
+    email: "ultimategraphics74@gmail.com",
+    phone: "+918050093019",
     website: "https://ultimategraphics.com",
-    address: "Shop no, 1, Avalahali anjanpura post, Avalahalii, JP Nagar 9th Phase, J. P. Nagar",
+    address: "GROUND FLOOR NO.150/1 ANJANAPURA MAIN ROAD JP NAGAR 9TH PHASE",
     city: "Bengaluru",
     pincode: "560108",
-    logoUrl: "/logos/bill-logo.png",
-    symbolLogoUrl: "/logos/app-icon-512.png",
+    logoUrl: "/logos/bill-lockup-logo.png",
+    symbolLogoUrl: "/logos/symbol-logo.png",
   };
 
   const bank = data.bankSnapshot || {
@@ -359,24 +360,39 @@ export function InvoiceDocument({ data, id = "printable-invoice-sheet" }: Invoic
                       {/* Company Legal Information */}
                       <div className="text-[11px] text-slate-600 space-y-0.5 pl-0.5">
                         <div className="font-bold text-slate-900">{company.legalName}</div>
-                        <div>{company.address}, {company.city} - {company.pincode}</div>
+                        <div>
+                          {company.address}
+                          {company.city && `, ${company.city}`}
+                          {company.pincode && ` - ${company.pincode}`}
+                        </div>
                         <div>
                           State: <span className="font-semibold text-slate-800">{company.state}</span> (Code:{" "}
                           <span className="font-semibold text-slate-800">{company.stateCode}</span>)
                         </div>
-                        <div className="flex items-center gap-3 pt-0.5">
-                          <span>Tel: {company.phone}</span>
+                        <div className="flex items-center gap-3 pt-0.5 flex-wrap">
+                          <span>Phone no.: {company.phone}</span>
                           <span>•</span>
-                          <span>{company.email}</span>
+                          <span>Email: {company.email}</span>
                         </div>
-                        {company.gstin && (
-                          <div className="pt-1 flex items-center gap-1.5 text-[11px]">
-                            <span className="font-bold text-slate-900">GSTIN:</span>
-                            <span className="font-mono font-bold tracking-wider text-slate-950">
-                              {company.gstin}
-                            </span>
-                          </div>
-                        )}
+                        <div className="pt-1 flex items-center gap-3 text-[11px] flex-wrap">
+                          {company.gstin && (
+                            <div className="flex items-center gap-1.5">
+                              <span className="font-bold text-slate-900">GSTIN:</span>
+                              <span className="font-mono font-bold tracking-wider text-slate-950">
+                                {company.gstin}
+                              </span>
+                            </div>
+                          )}
+                          {company.pan && (
+                            <div className="flex items-center gap-1.5">
+                              <span className="text-slate-300">•</span>
+                              <span className="font-bold text-slate-900">PAN NUMBER:</span>
+                              <span className="font-mono font-bold tracking-wider text-slate-950">
+                                {company.pan}
+                              </span>
+                            </div>
+                          )}
+                        </div>
                       </div>
                     </div>
 

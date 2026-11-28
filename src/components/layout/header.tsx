@@ -204,7 +204,7 @@ export function Header({ onOpenMobileMenu }: HeaderProps) {
                   {session?.user?.name || "Administrator"}
                 </div>
                 <div className="text-[11px] text-slate-400 truncate">
-                  {session?.user?.email || "billing@ultimategraphics.com"}
+                  {session?.user?.email || "ultimategraphics74@gmail.com"}
                 </div>
               </div>
               <Link
