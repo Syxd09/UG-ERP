@@ -104,20 +104,20 @@ export default function DashboardPage() {
 
   return (
     <AppShell>
-      <div className="space-y-6">
+      <div className="space-y-4 sm:space-y-6">
         {/* Welcome Banner with Quick Actions */}
-        <div className="relative overflow-hidden flex flex-col lg:flex-row lg:items-center lg:justify-between gap-5 bg-gradient-to-r from-slate-950 via-slate-900 to-slate-950 p-6 rounded-2xl border border-slate-800 text-white shadow-xl">
+        <div className="relative overflow-hidden flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4 sm:gap-5 bg-gradient-to-r from-slate-950 via-slate-900 to-slate-950 p-4 sm:p-6 rounded-xl sm:rounded-2xl border border-slate-800 text-white shadow-xl">
           {/* Decorative Brand Accent Line */}
           <div className="absolute top-0 right-0 w-96 h-1 bg-gradient-to-r from-cyan-400 via-rose-500 to-orange-400" />
 
           <div>
-            <div className="flex items-center gap-2 mb-1.5">
+            <div className="flex items-center gap-2 mb-1">
               <span className="text-[10px] font-bold px-2 py-0.5 rounded bg-cyan-950/80 text-cyan-300 border border-cyan-800/80 font-mono tracking-wide">
                 ULTIMATE GRAPHICS
               </span>
               <span className="text-xs text-slate-400 font-medium">16 Years Industry Authority</span>
             </div>
-            <h1 className="text-2xl font-bold tracking-tight">
+            <h1 className="text-xl sm:text-2xl font-bold tracking-tight">
               Operational Billing Dashboard
             </h1>
             <p className="text-xs text-slate-400 mt-1 max-w-xl">
@@ -125,44 +125,33 @@ export default function DashboardPage() {
             </p>
           </div>
 
-          <div className="flex flex-wrap items-center gap-2.5">
-            <Link href="/documents/new?type=QUOTATION">
+          <div className="flex flex-wrap items-center gap-2">
+            <Link href="/documents/new?type=QUOTATION" className="flex-1 sm:flex-none">
               <Button
                 size="sm"
                 variant="outline"
-                className="bg-slate-900 border-slate-700 text-white hover:bg-slate-800 text-xs h-9 shadow-sm"
+                className="w-full sm:w-auto bg-slate-900 border-slate-700 text-white hover:bg-slate-800 text-xs h-9 shadow-sm"
               >
                 <FileCheck2 className="w-3.5 h-3.5 mr-1.5 text-cyan-400" />
-                <span>Create Quotation</span>
+                <span>Quotation</span>
               </Button>
             </Link>
 
-            <Link href="/documents/new?type=PROFORMA_INVOICE">
+            <Link href="/documents/new?type=PROFORMA_INVOICE" className="flex-1 sm:flex-none">
               <Button
                 size="sm"
                 variant="outline"
-                className="bg-slate-900 border-slate-700 text-white hover:bg-slate-800 text-xs h-9 shadow-sm"
+                className="w-full sm:w-auto bg-slate-900 border-slate-700 text-white hover:bg-slate-800 text-xs h-9 shadow-sm"
               >
                 <FileSpreadsheet className="w-3.5 h-3.5 mr-1.5 text-amber-400" />
-                <span>Create Proforma</span>
+                <span>Proforma</span>
               </Button>
             </Link>
 
-            <Link href="/documents/new?type=TAX_INVOICE">
-              <Button size="sm" variant="brand" className="text-xs h-9 shadow-md shadow-cyan-950/40">
+            <Link href="/documents/new?type=TAX_INVOICE" className="w-full sm:w-auto">
+              <Button size="sm" variant="brand" className="w-full sm:w-auto text-xs h-9 shadow-md shadow-cyan-950/40">
                 <Receipt className="w-3.5 h-3.5 mr-1.5" />
                 <span>Create Tax Invoice</span>
-              </Button>
-            </Link>
-
-            <Link href="/customers?action=new">
-              <Button
-                size="sm"
-                variant="secondary"
-                className="bg-white/10 hover:bg-white/20 text-white text-xs h-9"
-              >
-                <Users className="w-3.5 h-3.5 mr-1.5 text-slate-300" />
-                <span>Add Customer</span>
               </Button>
             </Link>
 
@@ -171,28 +160,13 @@ export default function DashboardPage() {
               variant="ghost"
               onClick={loadDashboardData}
               disabled={refreshing}
-              className="text-slate-400 hover:text-white text-xs h-9 px-2.5"
+              className="text-slate-400 hover:text-white text-xs h-9 px-2.5 ml-auto sm:ml-0"
               title="Refresh Dashboard Figures"
             >
               <RefreshCw className={`w-3.5 h-3.5 ${refreshing ? "animate-spin" : ""}`} />
             </Button>
           </div>
         </div>
-
-        {/* Cloud Database Alert Notice if running without external DB */}
-        {data && data.databaseConnected === false && (
-          <div className="flex items-start gap-3 p-4 rounded-xl bg-amber-500/10 border border-amber-500/20 text-amber-900 text-xs">
-            <AlertTriangle className="w-5 h-5 text-amber-600 shrink-0 mt-0.5" />
-            <div className="space-y-1">
-              <p className="font-semibold text-amber-950">
-                Cloud Database Notice (Preview Mode)
-              </p>
-              <p className="text-amber-800">
-                The application is running in serverless preview mode. To persist live documents permanently in production, connect your PostgreSQL database (e.g. Neon or Supabase) by setting the <code className="bg-amber-100 px-1 py-0.5 rounded font-mono font-bold text-amber-950">DATABASE_URL</code> environment variable in your Vercel Project Settings.
-              </p>
-            </div>
-          </div>
-        )}
 
         {/* Primary Financial Metric Cards */}
         {loading || !data ? (

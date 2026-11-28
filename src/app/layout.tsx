@@ -1,16 +1,25 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Inter } from "next/font/google";
 import "./globals.css";
 import { SessionProvider } from "@/components/providers/session-provider";
 
 const inter = Inter({ subsets: ["latin"], variable: "--font-sans" });
 
+export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
+  maximumScale: 5,
+  userScalable: true,
+  themeColor: "#020617",
+};
+
 export const metadata: Metadata = {
   title: "Ultimate Graphics — Billing Management System",
   description:
     "Complete billing, GST invoices, quotations, proforma and payment tracking for Ultimate Graphics Signage & Fabrication.",
   icons: {
-    icon: "/favicon.ico",
+    icon: "/logos/app-icon-192.png",
+    apple: "/logos/app-icon-192.png",
   },
 };
 

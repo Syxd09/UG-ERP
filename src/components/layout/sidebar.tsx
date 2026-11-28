@@ -15,9 +15,9 @@ import {
   BarChart3,
   Settings,
   ChevronDown,
-  Sparkles,
   Smartphone,
   Download,
+  X,
 } from "lucide-react";
 import { useState } from "react";
 import { cn } from "@/lib/utils";
@@ -56,22 +56,32 @@ const navigation: NavItem[] = [
   { name: "Settings", href: "/settings", icon: Settings },
 ];
 
-export function Sidebar() {
+interface SidebarProps {
+  mobileOpen?: boolean;
+  setMobileOpen?: (open: boolean) => void;
+}
+
+export function Sidebar({ mobileOpen = false, setMobileOpen }: SidebarProps) {
   const pathname = usePathname();
   const [documentsOpen, setDocumentsOpen] = useState(true);
 
-  return (
-    <aside className="w-64 bg-slate-900 border-r border-slate-800 flex flex-col h-screen sticky top-0 text-slate-300 select-none z-30 app-sidebar print:hidden">
+  const closeMobile = () => {
+    if (setMobileOpen) setMobileOpen(false);
+  };
+
+  const navContent = (
+    <div className="flex flex-col h-full select-none text-slate-300">
       {/* Brand Header */}
-      <div className="h-16 px-5 border-b border-slate-800 flex items-center justify-between bg-slate-950/40">
-        <Link href="/dashboard" className="flex items-center gap-2.5 group">
-          <div className="relative w-8 h-8 rounded-lg overflow-hidden flex items-center justify-center bg-slate-950 shadow-sm ring-1 ring-white/10 group-hover:scale-105 transition-transform p-0.5">
+      <div className="h-16 px-5 border-b border-slate-800 flex items-center justify-between bg-slate-950/60">
+        <Link href="/dashboard" onClick={closeMobile} className="flex items-center gap-3 group">
+          <div className="relative w-9 h-9 rounded-lg overflow-hidden flex items-center justify-center bg-white shadow-sm ring-1 ring-white/10 group-hover:scale-105 transition-transform p-1">
             <Image
-              src="/logos/main-logo-dark-bg.png"
+              src="/logos/main-logo.png"
               alt="UG Logo"
-              width={32}
-              height={32}
+              width={36}
+              height={36}
               className="object-contain"
+              priority
             />
           </div>
           <div>
@@ -86,6 +96,18 @@ export function Sidebar() {
             </div>
           </div>
         </Link>
+
+        {/* Mobile Close Button */}
+        {setMobileOpen && (
+          <button
+            type="button"
+            onClick={closeMobile}
+            className="lg:hidden p-1.5 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800 transition-colors"
+            title="Close Menu"
+          >
+            <X className="w-5 h-5" />
+          </button>
+        )}
       </div>
 
       {/* Navigation List */}
@@ -107,7 +129,7 @@ export function Sidebar() {
                   type="button"
                   onClick={() => setDocumentsOpen(!documentsOpen)}
                   className={cn(
-                    "w-full flex items-center justify-between px-3 py-2 text-xs font-medium rounded-md transition-colors",
+                    "w-full flex items-center justify-between px-3 py-2.5 text-xs font-medium rounded-lg transition-colors",
                     isActive
                       ? "bg-slate-800 text-white"
                       : "text-slate-400 hover:text-white hover:bg-slate-800/60"
@@ -133,8 +155,9 @@ export function Sidebar() {
                         <Link
                           key={sub.name}
                           href={sub.href}
+                          onClick={closeMobile}
                           className={cn(
-                            "flex items-center gap-2 px-3 py-1.5 text-xs rounded-md transition-colors",
+                            "flex items-center gap-2 px-3 py-2 text-xs rounded-md transition-colors",
                             isSubActive
                               ? "bg-gradient-to-r from-cyan-500/10 via-rose-500/10 to-orange-500/10 text-cyan-300 font-medium border-l-2 border-cyan-400 pl-2.5"
                               : "text-slate-400 hover:text-white hover:bg-slate-800/40"
@@ -154,8 +177,9 @@ export function Sidebar() {
             <Link
               key={item.name}
               href={item.href}
+              onClick={closeMobile}
               className={cn(
-                "flex items-center justify-between px-3 py-2 text-xs font-medium rounded-md transition-colors",
+                "flex items-center justify-between px-3 py-2.5 text-xs font-medium rounded-lg transition-colors",
                 isActive
                   ? "bg-slate-800 text-white shadow-sm"
                   : "text-slate-400 hover:text-white hover:bg-slate-800/60"
@@ -181,11 +205,11 @@ export function Sidebar() {
       </div>
 
       {/* Mobile App Download Card */}
-      <div className="p-3 border-t border-slate-800 bg-slate-950/30">
+      <div className="p-3 border-t border-slate-800 bg-slate-950/40">
         <a
           href="/downloads/UG-ERP.apk"
           download="Ultimate-Graphics-ERP.apk"
-          className="group block p-2.5 rounded-lg bg-gradient-to-br from-slate-900 to-slate-950 border border-slate-800 hover:border-cyan-500/50 transition-all text-xs"
+          className="group block p-3 rounded-xl bg-gradient-to-br from-slate-900 to-slate-950 border border-slate-800 hover:border-cyan-500/50 transition-all text-xs"
         >
           <div className="flex items-center justify-between mb-1">
             <div className="flex items-center gap-1.5 text-white font-semibold">
@@ -205,7 +229,30 @@ export function Sidebar() {
           </div>
         </a>
       </div>
-    </aside>
+    </div>
+  );
+
+  return (
+    <>
+      {/* 1. Desktop Fixed Sidebar (HIDDEN ON SCREENS < LG) */}
+      <aside className="w-64 bg-slate-900 border-r border-slate-800 hidden lg:flex flex-col h-screen sticky top-0 text-slate-300 select-none z-30 app-sidebar print:hidden">
+        {navContent}
+      </aside>
+
+      {/* 2. Mobile Drawer & Backdrop (VISIBLE ONLY ON MOBILE/TABLET WHEN OPENED) */}
+      {mobileOpen && (
+        <div className="lg:hidden fixed inset-0 z-50 flex print:hidden">
+          {/* Backdrop overlay */}
+          <div
+            className="fixed inset-0 bg-slate-950/80 backdrop-blur-sm transition-opacity"
+            onClick={closeMobile}
+          />
+          {/* Slide-out Drawer Panel */}
+          <div className="relative w-72 max-w-[85vw] bg-slate-900 h-full shadow-2xl border-r border-slate-800 flex flex-col z-10 animate-in slide-in-from-left duration-200">
+            {navContent}
+          </div>
+        </div>
+      )}
+    </>
   );
 }
-

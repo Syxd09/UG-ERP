@@ -21,7 +21,10 @@ import {
   ArrowRight,
   Layers,
   Percent,
+  Eye,
+  FileText,
 } from "lucide-react";
+import { cn } from "@/lib/utils";
 import {
   calculateDocumentFinancials,
   ItemCalculationInput,
@@ -185,8 +188,15 @@ export function DocumentEditor({
   const [customersList, setCustomersList] = useState<CustomerOption[]>([]);
   const [catalogueList, setCatalogueList] = useState<CatalogueOption[]>([]);
   const [zoom, setZoom] = useState(0.85);
+  const [mobileTab, setMobileTab] = useState<"edit" | "preview">("edit");
   const [submitting, setSubmitting] = useState(false);
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
+
+  useEffect(() => {
+    if (typeof window !== "undefined" && window.innerWidth < 768) {
+      setZoom(0.48);
+    }
+  }, []);
 
   // Fetch customers and catalogue options
   useEffect(() => {
@@ -452,11 +462,48 @@ export function DocumentEditor({
   };
 
   return (
-    <div className="flex flex-col lg:flex-row h-[calc(100vh-4rem)] overflow-hidden bg-slate-100 print:h-auto print:overflow-visible print:bg-white">
+    <div className="flex flex-col lg:flex-row h-[calc(100vh-3.5rem)] sm:h-[calc(100vh-4rem)] overflow-hidden bg-slate-100 print:h-auto print:overflow-visible print:bg-white">
+      {/* Mobile Tab Switcher (Visible only on mobile/tablet) */}
+      <div className="lg:hidden bg-slate-900 px-3 py-2 border-b border-slate-800 shrink-0 print:hidden z-10">
+        <div className="flex items-center gap-1.5 bg-slate-950 p-1 rounded-xl border border-slate-800">
+          <button
+            type="button"
+            onClick={() => setMobileTab("edit")}
+            className={cn(
+              "flex-1 py-2 px-3 rounded-lg font-semibold text-xs text-center transition-all flex items-center justify-center gap-1.5",
+              mobileTab === "edit"
+                ? "bg-slate-800 text-cyan-300 shadow-sm border border-slate-700"
+                : "text-slate-400 hover:text-white"
+            )}
+          >
+            <FileText className="w-3.5 h-3.5 text-cyan-400" />
+            <span>1. Bill Form ({items.length} {items.length === 1 ? "item" : "items"})</span>
+          </button>
+          <button
+            type="button"
+            onClick={() => setMobileTab("preview")}
+            className={cn(
+              "flex-1 py-2 px-3 rounded-lg font-semibold text-xs text-center transition-all flex items-center justify-center gap-1.5",
+              mobileTab === "preview"
+                ? "bg-gradient-to-r from-cyan-500 via-rose-500 to-orange-400 text-white shadow-md font-bold"
+                : "text-slate-400 hover:text-white"
+            )}
+          >
+            <Eye className="w-3.5 h-3.5" />
+            <span>2. Live A4 Bill (₹{Math.round(calcResult.totalAmount).toLocaleString("en-IN")})</span>
+          </button>
+        </div>
+      </div>
+
       {/* ========================================================
           LEFT SIDE: DOCUMENT EDITOR PANEL (Scrollable)
       ======================================================== */}
-      <div className="w-full lg:w-1/2 h-full overflow-y-auto p-4 sm:p-6 border-r border-slate-200 bg-white editor-panel print:hidden">
+      <div
+        className={cn(
+          "w-full lg:w-1/2 h-full overflow-y-auto p-3.5 sm:p-6 border-r border-slate-200 bg-white editor-panel print:hidden",
+          mobileTab === "preview" && "hidden lg:block"
+        )}
+      >
         <div className="space-y-6 max-w-2xl mx-auto pb-16">
           {/* Top Document Header Controls */}
           <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 pb-4 border-b border-slate-200">
@@ -1114,13 +1161,57 @@ export function DocumentEditor({
               </div>
             </CardContent>
           </Card>
+
+          {/* Mobile Bottom Quick Switcher to Preview */}
+          <div className="lg:hidden pt-4 pb-12 flex flex-col gap-2.5">
+            <Button
+              type="button"
+              variant="brand"
+              onClick={() => {
+                setMobileTab("preview");
+                window.scrollTo({ top: 0, behavior: "smooth" });
+              }}
+              className="w-full h-11 text-sm font-bold shadow-lg flex items-center justify-center gap-2"
+            >
+              <Eye className="w-4 h-4" />
+              <span>Preview Live A4 Bill (₹{Math.round(calcResult.totalAmount).toLocaleString("en-IN")})</span>
+              <ArrowRight className="w-4 h-4 ml-1" />
+            </Button>
+            <div className="flex items-center gap-2">
+              <Button
+                type="button"
+                variant="outline"
+                onClick={() => handleSave("DRAFT")}
+                disabled={submitting}
+                className="flex-1 text-xs h-9"
+              >
+                <Save className="w-3.5 h-3.5 mr-1 text-slate-500" />
+                <span>Save Draft</span>
+              </Button>
+              <Button
+                type="button"
+                variant="default"
+                onClick={() => handleSave("ISSUED")}
+                disabled={submitting}
+                className="flex-1 bg-emerald-600 hover:bg-emerald-700 text-white text-xs h-9"
+              >
+                <CheckCircle className="w-3.5 h-3.5 mr-1" />
+                <span>Issue Final Bill</span>
+              </Button>
+            </div>
+          </div>
         </div>
       </div>
 
       {/* ========================================================
           RIGHT SIDE: REAL-TIME LIVE A4 PREVIEW PANEL
       ======================================================== */}
-      <div className="w-full lg:w-1/2 h-full flex flex-col bg-slate-200/70 overflow-hidden print:w-full print:h-auto print:bg-white print:overflow-visible">
+      <div
+        className={cn(
+          "w-full lg:w-1/2 h-full flex flex-col bg-slate-200/70 overflow-hidden print:w-full print:h-auto print:bg-white print:overflow-visible",
+          mobileTab === "edit" && "hidden lg:flex"
+        )}
+      >
         {/* Preview Toolbar */}
         <PreviewControls
           zoom={zoom}

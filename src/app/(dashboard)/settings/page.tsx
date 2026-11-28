@@ -167,7 +167,7 @@ export default function SettingsPage() {
         {/* Header */}
         <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
           <div>
-            <h1 className="text-xl font-bold tracking-tight text-slate-900">
+            <h1 className="text-xl sm:text-2xl font-bold tracking-tight text-slate-900">
               Company & Billing Settings
             </h1>
             <p className="text-xs text-slate-500 mt-1">
@@ -179,7 +179,7 @@ export default function SettingsPage() {
             onClick={handleSave}
             variant="brand"
             disabled={saving || loading}
-            className="text-xs h-9 gap-2"
+            className="text-xs h-9 gap-2 w-full sm:w-auto shadow-sm"
           >
             <Check className="w-4 h-4" />
             <span>{saving ? "Saving Changes..." : "Save Settings"}</span>
@@ -195,22 +195,22 @@ export default function SettingsPage() {
             }`}
           >
             {message.type === "success" ? (
-              <Check className="w-4 h-4 text-emerald-600" />
+              <Check className="w-4 h-4 text-emerald-600 shrink-0" />
             ) : (
-              <AlertCircle className="w-4 h-4 text-rose-600" />
+              <AlertCircle className="w-4 h-4 text-rose-600 shrink-0" />
             )}
             <span>{message.text}</span>
           </div>
         )}
 
         {/* MOBILE APP DOWNLOAD SECTION */}
-        <div className="relative overflow-hidden rounded-2xl bg-gradient-to-br from-slate-950 via-slate-900 to-slate-950 text-white p-6 sm:p-8 border border-slate-800 shadow-xl">
+        <div className="relative overflow-hidden rounded-2xl bg-gradient-to-br from-slate-950 via-slate-900 to-slate-950 text-white p-4 sm:p-7 border border-slate-800 shadow-xl">
           <div className="absolute top-0 right-0 w-96 h-96 bg-gradient-to-bl from-cyan-500/10 via-rose-500/10 to-transparent rounded-full blur-3xl pointer-events-none" />
-          <div className="relative z-10 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6">
-            <div className="flex items-start gap-5">
-              <div className="w-14 h-14 rounded-2xl bg-slate-900 border border-slate-800 p-2 flex items-center justify-center shrink-0 shadow-lg shadow-cyan-950/40">
+          <div className="relative z-10 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-5">
+            <div className="flex flex-col sm:flex-row items-start sm:items-center gap-4">
+              <div className="w-14 h-14 rounded-2xl bg-white border border-slate-200 p-2 flex items-center justify-center shrink-0 shadow-md">
                 <Image
-                  src="/logos/symbol-logo.png"
+                  src="/logos/main-logo.png"
                   alt="UG App Emblem"
                   width={48}
                   height={48}
@@ -219,8 +219,8 @@ export default function SettingsPage() {
               </div>
 
               <div className="space-y-1.5 max-w-2xl">
-                <div className="flex flex-wrap items-center gap-2.5">
-                  <span className="text-lg sm:text-xl font-black tracking-tight text-white">
+                <div className="flex flex-wrap items-center gap-2">
+                  <span className="text-base sm:text-lg font-black tracking-tight text-white">
                     Ultimate Graphics Mobile App
                   </span>
                   <span className="px-2 py-0.5 rounded-full text-[10px] font-extrabold uppercase tracking-wider bg-cyan-500/20 text-cyan-400 border border-cyan-500/30">
@@ -235,7 +235,7 @@ export default function SettingsPage() {
                   Includes native 1-tap Print / Save-as-PDF, instant WhatsApp sharing, and camera uploads for site inspections.
                 </p>
 
-                <div className="pt-2 grid grid-cols-1 sm:grid-cols-3 gap-3 text-[11px] text-slate-400">
+                <div className="pt-1.5 flex flex-wrap items-center gap-3 text-[11px] text-slate-400">
                   <div className="flex items-center gap-1.5">
                     <Printer className="w-3.5 h-3.5 text-cyan-400 shrink-0" />
                     <span>Native A4 PDF & Print</span>
@@ -252,11 +252,11 @@ export default function SettingsPage() {
               </div>
             </div>
 
-            <div className="flex flex-col sm:flex-row lg:flex-col items-stretch gap-2.5 w-full lg:w-auto shrink-0">
+            <div className="flex flex-col sm:flex-row lg:flex-col items-stretch gap-2 w-full lg:w-auto shrink-0 pt-2 lg:pt-0">
               <a
                 href="/downloads/UG-ERP.apk"
                 download="Ultimate-Graphics-ERP.apk"
-                className="inline-flex items-center justify-center gap-2.5 px-6 py-3 rounded-xl bg-gradient-to-r from-cyan-500 via-rose-500 to-orange-500 text-white font-bold text-sm shadow-lg hover:opacity-95 transition-all transform hover:scale-[1.02] active:scale-[0.98] text-center"
+                className="inline-flex items-center justify-center gap-2.5 px-6 py-3 rounded-xl bg-gradient-to-r from-cyan-500 via-rose-500 to-orange-500 text-white font-bold text-sm shadow-lg hover:opacity-95 transition-all transform hover:scale-[1.02] active:scale-[0.98] text-center w-full sm:w-auto"
               >
                 <Download className="w-4 h-4" />
                 <span>Download Android APK</span>
@@ -271,47 +271,47 @@ export default function SettingsPage() {
         <form onSubmit={handleSave} className="space-y-6">
           {/* SECTION 1: BRAND IDENTITY & LOGOS */}
           <Card className="border-slate-200 shadow-sm">
-            <CardHeader className="py-4 px-6 border-b border-slate-100">
+            <CardHeader className="py-3 sm:py-4 px-4 sm:px-6 border-b border-slate-100">
               <CardTitle className="text-sm font-bold flex items-center gap-2">
                 <Sparkles className="w-4 h-4 text-cyan-600" />
                 <span>Brand Identity & Official Assets</span>
               </CardTitle>
             </CardHeader>
-            <CardContent className="p-6">
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 items-center">
-                <div className="p-4 bg-slate-900 rounded-xl border border-slate-800 flex flex-col items-center justify-center text-center">
-                  <div className="text-[10px] font-bold text-slate-400 uppercase tracking-wider mb-3">
-                    Official Horizontal Logo (Header & Invoices)
+            <CardContent className="p-4 sm:p-6">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-6 items-center">
+                <div className="p-4 bg-slate-50 rounded-xl border border-slate-200 flex flex-col items-center justify-center text-center">
+                  <div className="text-[10px] font-bold text-slate-500 uppercase tracking-wider mb-3">
+                    Official Transparent Logo (Header & Invoices)
                   </div>
-                  <div className="p-3 bg-white rounded-lg shadow-sm">
+                  <div className="p-4 bg-white rounded-xl shadow-xs border border-slate-100 flex items-center justify-center min-h-[70px]">
                     <Image
                       src="/logos/main-logo.png"
                       alt="Ultimate Graphics Horizontal Logo"
-                      width={200}
-                      height={50}
-                      className="h-10 w-auto object-contain"
+                      width={220}
+                      height={60}
+                      className="h-12 w-auto object-contain"
                     />
                   </div>
-                  <span className="text-[11px] text-slate-400 mt-2 font-mono">
+                  <span className="text-[11px] text-slate-500 mt-2.5 font-mono">
                     /logos/main-logo.png
                   </span>
                 </div>
 
-                <div className="p-4 bg-slate-900 rounded-xl border border-slate-800 flex flex-col items-center justify-center text-center">
-                  <div className="text-[10px] font-bold text-slate-400 uppercase tracking-wider mb-3">
-                    Official Circular Favicon / Monogram
+                <div className="p-4 bg-slate-50 rounded-xl border border-slate-200 flex flex-col items-center justify-center text-center">
+                  <div className="text-[10px] font-bold text-slate-500 uppercase tracking-wider mb-3">
+                    Official Monogram & App Icon
                   </div>
-                  <div className="p-2 bg-slate-950 rounded-full shadow-sm">
+                  <div className="p-3 bg-white rounded-xl shadow-xs border border-slate-100 flex items-center justify-center min-h-[70px]">
                     <Image
-                      src="/logos/symbol-logo.png"
-                      alt="Ultimate Graphics Circular Monogram"
-                      width={48}
-                      height={48}
-                      className="h-12 w-12 rounded-full object-contain"
+                      src="/logos/app-icon-512.png"
+                      alt="Ultimate Graphics App Icon"
+                      width={52}
+                      height={52}
+                      className="h-13 w-13 rounded-xl object-contain shadow-xs"
                     />
                   </div>
-                  <span className="text-[11px] text-slate-400 mt-2 font-mono">
-                    /logos/symbol-logo.png
+                  <span className="text-[11px] text-slate-500 mt-2.5 font-mono">
+                    /logos/app-icon-512.png
                   </span>
                 </div>
               </div>
