@@ -33,7 +33,7 @@ export default function SettingsPage() {
   const [companyForm, setCompanyForm] = useState({
     name: "Ultimate Graphics",
     legalName: "Ultimate Graphics Signage & Fabrication",
-    tagline: "Signage • Billboards • Vehicle Stickers • LED Displays • Painting • Flex & Vinyl Printing",
+    tagline: "Signage • Printing • Branding • Fabrication • Billboards • LED Displays",
     gstin: "29AABCU9603R1ZM",
     pan: "AABCU9603R",
     state: "Karnataka",

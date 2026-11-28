@@ -59,7 +59,7 @@ export function MobileNav() {
                 href={item.href}
                 className="flex flex-col items-center -mt-5 group"
               >
-                <div className="w-12 h-12 rounded-full bg-gradient-to-tr from-cyan-500 via-rose-500 to-orange-400 p-0.5 shadow-lg shadow-cyan-950/60 group-hover:scale-105 active:scale-95 transition-all">
+                <div className="w-12 h-12 rounded-full bg-gradient-to-tr from-cyan-500 via-rose-500 to-orange-400 p-0.5 shadow-lg shadow-cyan-950/60 group-hover:scale-105 active:scale-90 transition-all duration-150">
                   <div className="w-full h-full rounded-full bg-slate-950 flex items-center justify-center text-white">
                     <Plus className="w-6 h-6 text-cyan-400 group-hover:rotate-90 transition-transform duration-300" />
                   </div>
@@ -77,16 +77,21 @@ export function MobileNav() {
               key={item.name}
               href={item.href}
               className={cn(
-                "flex flex-col items-center py-1 px-2.5 rounded-lg transition-colors",
+                "flex flex-col items-center py-1 px-2.5 rounded-lg transition-all active:scale-90 duration-150",
                 item.isActive
                   ? "text-cyan-400 font-semibold"
                   : "text-slate-400 hover:text-slate-200"
               )}
             >
               <div className="relative">
-                <Icon className={cn("w-5 h-5", item.isActive && "text-cyan-400")} />
+                <Icon
+                  className={cn(
+                    "w-5 h-5 transition-transform duration-200",
+                    item.isActive && "text-cyan-400 scale-110"
+                  )}
+                />
                 {item.isActive && (
-                  <span className="absolute -bottom-1 left-1/2 -translate-x-1/2 w-1 h-1 rounded-full bg-cyan-400" />
+                  <span className="absolute -bottom-1 left-1/2 -translate-x-1/2 w-1.5 h-1.5 rounded-full bg-cyan-400 shadow-[0_0_8px_rgba(34,211,238,0.9)] animate-pulse" />
                 )}
               </div>
               <span className="text-[10px] mt-1 tracking-tight">

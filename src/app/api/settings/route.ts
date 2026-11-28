@@ -8,9 +8,9 @@ const defaultCompanyProfile = {
   id: "default-ug-company",
   name: "Ultimate Graphics",
   legalName: "Ultimate Graphics Signage & Fabrication",
-  tagline: "Signage • Billboards • Vehicle Stickers • LED Displays • Painting • Flex & Vinyl Printing",
+  tagline: "Signage • Printing • Branding • Fabrication • Billboards • LED Displays",
   description:
-    "We specialize in creating high-quality and durable solutions for all your branding and advertising needs. Our services include custom vehicle stickers that enhance the look of personal or commercial vehicles, eye-catching billboards designed to leave a lasting impression, and signage boards with LED displays to ensure your message shines day and night. We also offer professional indoor and outdoor painting services, perfect for homes, offices, or commercial spaces, as well as vibrant flex printing and versatile vinyl printing for decals, wraps, and creative displays. With cutting-edge technology and skilled craftsmanship, we bring your vision to life, ensuring outstanding results for both indoor and outdoor applications.",
+    "We specialize in creating high-quality and durable solutions for all your branding and advertising needs. Our services include custom vehicle stickers that enhance the look of personal or commercial vehicles, eye-catching billboards designed to leave a lasting impression, and signage boards with LED displays to ensure your message shines day and night, as well as vibrant flex printing and versatile vinyl printing for decals, wraps, and creative displays. With cutting-edge technology and skilled craftsmanship, we bring your vision to life, ensuring outstanding results for both indoor and outdoor applications.",
   gstin: "29AABCU9603R1ZM",
   pan: "AABCU9603R",
   state: "Karnataka",

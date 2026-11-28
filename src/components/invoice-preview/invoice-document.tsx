@@ -245,7 +245,7 @@ export function InvoiceDocument({ data, id = "printable-invoice-sheet" }: Invoic
   const company = data.companySnapshot || {
     name: "Ultimate Graphics",
     legalName: "Ultimate Graphics Signage & Fabrication",
-    tagline: "Signage • Billboards • Vehicle Stickers • LED Displays • Painting • Flex & Vinyl Printing",
+    tagline: "Signage • Printing • Branding • Fabrication • Billboards • LED Displays",
     gstin: "29AABCU9603R1ZM",
     state: "Karnataka",
     stateCode: "29",
@@ -255,8 +255,8 @@ export function InvoiceDocument({ data, id = "printable-invoice-sheet" }: Invoic
     address: "Shop no, 1, Avalahali anjanpura post, Avalahalii, JP Nagar 9th Phase, J. P. Nagar",
     city: "Bengaluru",
     pincode: "560108",
-    logoUrl: "/logos/main-logo.png",
-    symbolLogoUrl: "/logos/symbol-logo.png",
+    logoUrl: "/logos/bill-logo.png",
+    symbolLogoUrl: "/logos/app-icon-512.png",
   };
 
   const bank = data.bankSnapshot || {
@@ -333,28 +333,17 @@ export function InvoiceDocument({ data, id = "printable-invoice-sheet" }: Invoic
                 <>
                   <div className="flex justify-between items-start pb-4 border-b border-slate-200">
                     <div>
-                      {/* Authentic Brand Header with Official Transparent Logo */}
-                      <div className="flex items-center gap-3.5 mb-2.5">
-                        <div className="h-11 flex items-center">
-                          <Image
-                            src="/logos/main-logo.png"
-                            alt="Ultimate Graphics Logo"
-                            width={160}
-                            height={44}
-                            unoptimized
-                            priority
-                            className="h-11 w-auto object-contain"
-                          />
-                        </div>
-
-                        <div className="border-l border-slate-300 pl-3">
-                          <div className="text-[12px] font-black tracking-tight text-slate-950 uppercase">
-                            Ultimate Graphics
-                          </div>
-                          <div className="text-[8.5px] font-bold tracking-wider text-slate-600 uppercase mt-0.5">
-                            Signage • Billboards • Vehicle Stickers • LED Displays • Painting • Printing
-                          </div>
-                        </div>
+                      {/* Authentic Brand Header with Official Banner Logo */}
+                      <div className="mb-2">
+                        <Image
+                          src="/logos/bill-logo.png"
+                          alt="Ultimate Graphics - Signage | Printing | Branding | Fabrication"
+                          width={300}
+                          height={62}
+                          unoptimized
+                          priority
+                          className="h-14 max-w-[280px] w-auto object-contain -ml-1"
+                        />
                       </div>
 
                       {/* Company Legal Information */}
@@ -522,10 +511,10 @@ export function InvoiceDocument({ data, id = "printable-invoice-sheet" }: Invoic
                   <div className="flex items-center gap-3">
                     <div className="h-8 flex items-center shrink-0">
                       <Image
-                        src="/logos/main-logo.png"
+                        src="/logos/bill-logo.png"
                         alt="UG Logo"
-                        width={100}
-                        height={28}
+                        width={140}
+                        height={32}
                         unoptimized
                         className="h-8 w-auto object-contain"
                       />
@@ -904,7 +893,7 @@ export function InvoiceDocument({ data, id = "printable-invoice-sheet" }: Invoic
                 PAGE FOOTER ACCENT BAR
                 ========================================================= */}
             <div className="pt-3 mt-auto border-t border-slate-200 text-center text-[10px] text-slate-400 flex items-center justify-between">
-              <span>Ultimate Graphics • Signage • Billboards • Vehicle Stickers • LED Displays • Painting • Flex & Vinyl</span>
+              <span>Ultimate Graphics • Signage • Printing • Branding • Fabrication • Billboards • LED Displays</span>
               <span className="font-semibold text-slate-600">
                 Sheet {page.pageNumber} of {totalPages}
               </span>

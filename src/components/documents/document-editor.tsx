@@ -2,6 +2,8 @@
 
 import React, { useState, useEffect, useMemo } from "react";
 import { useRouter } from "next/navigation";
+import Image from "next/image";
+import Link from "next/link";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
@@ -19,6 +21,9 @@ import {
   Building2,
   Sparkles,
   ArrowRight,
+  ArrowLeft,
+  Calendar,
+  LayoutDashboard,
   Layers,
   Percent,
   Eye,
@@ -64,6 +69,24 @@ interface ItemState extends ItemCalculationInput {
   id?: string;
 }
 
+function formatDateYMD(d: Date): string {
+  const year = d.getFullYear();
+  const month = String(d.getMonth() + 1).padStart(2, "0");
+  const day = String(d.getDate()).padStart(2, "0");
+  return `${year}-${month}-${day}`;
+}
+
+function addDaysToDate(baseDateStr: string, days: number): string {
+  const base = baseDateStr ? new Date(baseDateStr) : new Date();
+  if (isNaN(base.getTime())) {
+    const today = new Date();
+    today.setDate(today.getDate() + days);
+    return formatDateYMD(today);
+  }
+  base.setDate(base.getDate() + days);
+  return formatDateYMD(base);
+}
+
 interface DocumentEditorProps {
   initialData?: any;
   defaultDocType?: "QUOTATION" | "PROFORMA_INVOICE" | "TAX_INVOICE";
@@ -87,17 +110,17 @@ export function DocumentEditor({
   const [issueDate, setIssueDate] = useState<string>(
     initialData?.issueDate
       ? new Date(initialData.issueDate).toISOString().split("T")[0]
-      : new Date().toISOString().split("T")[0]
+      : formatDateYMD(new Date())
   );
   const [dueDate, setDueDate] = useState<string>(
     initialData?.dueDate
       ? new Date(initialData.dueDate).toISOString().split("T")[0]
-      : ""
+      : addDaysToDate(formatDateYMD(new Date()), 15)
   );
   const [validityDate, setValidityDate] = useState<string>(
     initialData?.validityDate
       ? new Date(initialData.validityDate).toISOString().split("T")[0]
-      : ""
+      : addDaysToDate(formatDateYMD(new Date()), 30)
   );
   const [referenceNo, setReferenceNo] = useState<string>(
     initialData?.referenceNo || ""
@@ -581,7 +604,66 @@ export function DocumentEditor({
   };
 
   return (
-    <div className="flex flex-col lg:flex-row h-[calc(100vh-3.5rem)] sm:h-[calc(100vh-4rem)] overflow-hidden bg-slate-100 print:h-auto print:overflow-visible print:bg-white">
+    <div className="flex flex-col h-screen w-full overflow-hidden bg-slate-100 print:h-auto print:overflow-visible print:bg-white">
+      {/* Top Application Bar with Prominent Back Button */}
+      <header className="bg-slate-900 border-b border-slate-800 px-3 sm:px-4 py-2.5 flex items-center justify-between shrink-0 print:hidden z-20">
+        <div className="flex items-center gap-2.5">
+          <button
+            type="button"
+            onClick={() => {
+              if (typeof window !== "undefined" && window.history.length > 1) {
+                router.back();
+              } else {
+                router.push("/documents");
+              }
+            }}
+            className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-white font-medium text-xs border border-slate-700 active:scale-95 transition-all shadow-sm"
+            title="Go Back to Documents"
+          >
+            <ArrowLeft className="w-4 h-4 text-cyan-400" />
+            <span>Back to Invoices</span>
+          </button>
+
+          <div className="hidden sm:block h-4 w-px bg-slate-700" />
+
+          <div className="flex items-center gap-2">
+            <div className="relative w-6 h-6 rounded bg-white p-0.5 shrink-0 hidden sm:flex items-center justify-center">
+              <Image
+                src="/logos/main-logo.png"
+                alt="UG"
+                width={20}
+                height={20}
+                className="object-contain"
+              />
+            </div>
+            <span className="text-xs font-bold text-slate-200 hidden sm:inline">
+              {initialData?.id ? `Edit ${docType.replace(/_/g, " ")}` : `New ${docType.replace(/_/g, " ")}`}
+            </span>
+          </div>
+        </div>
+
+        <div className="flex items-center gap-2">
+          <Link
+            href="/dashboard"
+            className="p-1.5 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800 text-xs flex items-center gap-1 transition-colors"
+            title="Dashboard"
+          >
+            <LayoutDashboard className="w-4 h-4" />
+            <span className="hidden md:inline">Dashboard</span>
+          </Link>
+          <Button
+            type="button"
+            onClick={() => handleSave("ISSUED")}
+            disabled={submitting}
+            size="sm"
+            className="bg-gradient-to-r from-cyan-500 via-rose-500 to-orange-400 text-white font-bold text-xs h-8 px-3.5 shadow-sm hover:opacity-90 active:scale-95 transition-all"
+          >
+            <Save className="w-3.5 h-3.5 mr-1" />
+            <span>{submitting ? "Saving..." : "Save Bill"}</span>
+          </Button>
+        </div>
+      </header>
+
       {/* Mobile Tab Switcher (Visible only on mobile/tablet) */}
       <div className="lg:hidden bg-slate-900 px-3 py-2 border-b border-slate-800 shrink-0 print:hidden z-10">
         <div className="flex items-center gap-1.5 bg-slate-950 p-1 rounded-xl border border-slate-800">
@@ -613,6 +695,9 @@ export function DocumentEditor({
           </button>
         </div>
       </div>
+
+      {/* Main Workspace Split View */}
+      <div className="flex-1 flex flex-col lg:flex-row overflow-hidden">
 
       {/* ========================================================
           LEFT SIDE: DOCUMENT EDITOR PANEL (Scrollable)
@@ -751,41 +836,137 @@ export function DocumentEditor({
                   />
                 </div>
 
-                <div>
-                  <label className="block text-slate-600 font-medium mb-1">
-                    Issue Date *
-                  </label>
+                {/* Issue Date with 1-Tap Presets & Native Mobile Calendar */}
+                <div className="space-y-1">
+                  <div className="flex items-center justify-between">
+                    <label className="text-slate-600 font-medium text-xs flex items-center gap-1">
+                      <Calendar className="w-3.5 h-3.5 text-cyan-600" />
+                      <span>Issue Date *</span>
+                    </label>
+                    <div className="flex items-center gap-1">
+                      <button
+                        type="button"
+                        onClick={() => setIssueDate(formatDateYMD(new Date()))}
+                        className={cn(
+                          "px-1.5 py-0.5 text-[10px] rounded font-medium border transition-colors",
+                          issueDate === formatDateYMD(new Date())
+                            ? "bg-cyan-50 border-cyan-400 text-cyan-700 font-bold"
+                            : "bg-slate-50 border-slate-200 text-slate-600 hover:bg-slate-100"
+                        )}
+                      >
+                        Today
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => setIssueDate(addDaysToDate(formatDateYMD(new Date()), -1))}
+                        className="px-1.5 py-0.5 text-[10px] rounded font-medium border bg-slate-50 border-slate-200 text-slate-600 hover:bg-slate-100 transition-colors"
+                      >
+                        Yesterday
+                      </button>
+                    </div>
+                  </div>
                   <Input
                     type="date"
                     required
                     value={issueDate}
                     onChange={(e) => setIssueDate(e.target.value)}
-                    className="text-xs"
+                    onInput={(e) => setIssueDate((e.target as HTMLInputElement).value)}
+                    onClick={(e) => {
+                      try {
+                        (e.currentTarget as any).showPicker?.();
+                      } catch {}
+                    }}
+                    className="text-xs h-9 font-medium bg-white cursor-pointer"
                   />
                 </div>
 
+                {/* Due Date or Validity Date with 1-Tap Presets */}
                 {docType === "QUOTATION" ? (
-                  <div>
-                    <label className="block text-slate-600 font-medium mb-1">
-                      Validity Date
-                    </label>
+                  <div className="space-y-1">
+                    <div className="flex items-center justify-between">
+                      <label className="text-slate-600 font-medium text-xs flex items-center gap-1">
+                        <Calendar className="w-3.5 h-3.5 text-amber-600" />
+                        <span>Validity Date</span>
+                      </label>
+                      <div className="flex items-center gap-1">
+                        <button
+                          type="button"
+                          onClick={() => setValidityDate(addDaysToDate(issueDate || formatDateYMD(new Date()), 15))}
+                          className="px-1.5 py-0.5 text-[10px] rounded font-medium border bg-slate-50 border-slate-200 text-slate-600 hover:bg-slate-100 transition-colors"
+                        >
+                          +15d
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => setValidityDate(addDaysToDate(issueDate || formatDateYMD(new Date()), 30))}
+                          className="px-1.5 py-0.5 text-[10px] rounded font-medium border bg-slate-50 border-slate-200 text-slate-600 hover:bg-slate-100 transition-colors"
+                        >
+                          +30d
+                        </button>
+                      </div>
+                    </div>
                     <Input
                       type="date"
                       value={validityDate}
                       onChange={(e) => setValidityDate(e.target.value)}
-                      className="text-xs"
+                      onInput={(e) => setValidityDate((e.target as HTMLInputElement).value)}
+                      onClick={(e) => {
+                        try {
+                          (e.currentTarget as any).showPicker?.();
+                        } catch {}
+                      }}
+                      className="text-xs h-9 font-medium bg-white cursor-pointer"
                     />
                   </div>
                 ) : (
-                  <div>
-                    <label className="block text-slate-600 font-medium mb-1">
-                      Due Date
-                    </label>
+                  <div className="space-y-1">
+                    <div className="flex items-center justify-between">
+                      <label className="text-slate-600 font-medium text-xs flex items-center gap-1">
+                        <Calendar className="w-3.5 h-3.5 text-emerald-600" />
+                        <span>Due Date</span>
+                      </label>
+                      <div className="flex items-center gap-1 flex-wrap">
+                        <button
+                          type="button"
+                          onClick={() => setDueDate(issueDate || formatDateYMD(new Date()))}
+                          className="px-1.5 py-0.5 text-[10px] rounded font-medium border bg-slate-50 border-slate-200 text-slate-600 hover:bg-slate-100 transition-colors"
+                        >
+                          Immediate
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => setDueDate(addDaysToDate(issueDate || formatDateYMD(new Date()), 7))}
+                          className="px-1.5 py-0.5 text-[10px] rounded font-medium border bg-slate-50 border-slate-200 text-slate-600 hover:bg-slate-100 transition-colors"
+                        >
+                          +7d
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => setDueDate(addDaysToDate(issueDate || formatDateYMD(new Date()), 15))}
+                          className="px-1.5 py-0.5 text-[10px] rounded font-medium border bg-slate-50 border-slate-200 text-slate-600 hover:bg-slate-100 transition-colors"
+                        >
+                          +15d
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => setDueDate(addDaysToDate(issueDate || formatDateYMD(new Date()), 30))}
+                          className="px-1.5 py-0.5 text-[10px] rounded font-medium border bg-slate-50 border-slate-200 text-slate-600 hover:bg-slate-100 transition-colors"
+                        >
+                          +30d
+                        </button>
+                      </div>
+                    </div>
                     <Input
                       type="date"
                       value={dueDate}
                       onChange={(e) => setDueDate(e.target.value)}
-                      className="text-xs"
+                      onInput={(e) => setDueDate((e.target as HTMLInputElement).value)}
+                      onClick={(e) => {
+                        try {
+                          (e.currentTarget as any).showPicker?.();
+                        } catch {}
+                      }}
+                      className="text-xs h-9 font-medium bg-white cursor-pointer"
                     />
                   </div>
                 )}
@@ -1370,6 +1551,7 @@ export function DocumentEditor({
           </div>
         </div>
       </div>
+    </div>
     </div>
   );
 }
