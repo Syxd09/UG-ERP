@@ -333,16 +333,26 @@ export function InvoiceDocument({ data, id = "printable-invoice-sheet" }: Invoic
                 <>
                   <div className="flex justify-between items-start pb-4 border-b border-slate-200">
                     <div>
-                      {/* Authentic Brand Header with Official Banner Logo */}
-                      <div className="mb-2">
+                      {/* Executive Dual-Lockup Brand Header: [ U Symbol ] | [ ULTIMATE Graphics Banner ] */}
+                      <div className="flex items-center gap-2.5 sm:gap-3 mb-2.5 -ml-0.5 max-w-full">
+                        <Image
+                          src="/logos/symbol-logo.png"
+                          alt="UG Monogram"
+                          width={92}
+                          height={52}
+                          unoptimized
+                          priority
+                          className="h-12 sm:h-13 w-auto object-contain shrink-0"
+                        />
+                        <div className="h-9 sm:h-10 w-[1.5px] bg-slate-300 shrink-0" />
                         <Image
                           src="/logos/bill-logo.png"
                           alt="Ultimate Graphics - Signage | Printing | Branding | Fabrication"
-                          width={300}
-                          height={62}
+                          width={280}
+                          height={52}
                           unoptimized
                           priority
-                          className="h-14 max-w-[280px] w-auto object-contain -ml-1"
+                          className="h-12 sm:h-13 w-auto object-contain"
                         />
                       </div>
 
@@ -509,14 +519,23 @@ export function InvoiceDocument({ data, id = "printable-invoice-sheet" }: Invoic
                    ========================================================= */
                 <div className="pb-3 mb-3 border-b border-slate-200 flex justify-between items-center">
                   <div className="flex items-center gap-3">
-                    <div className="h-8 flex items-center shrink-0">
+                    <div className="flex items-center gap-2 shrink-0">
+                      <Image
+                        src="/logos/symbol-logo.png"
+                        alt="UG Symbol"
+                        width={44}
+                        height={26}
+                        unoptimized
+                        className="h-7 w-auto object-contain"
+                      />
+                      <div className="h-5 w-[1.5px] bg-slate-300 shrink-0" />
                       <Image
                         src="/logos/bill-logo.png"
                         alt="UG Logo"
-                        width={140}
-                        height={32}
+                        width={130}
+                        height={26}
                         unoptimized
-                        className="h-8 w-auto object-contain"
+                        className="h-7 w-auto object-contain"
                       />
                     </div>
                     <div>

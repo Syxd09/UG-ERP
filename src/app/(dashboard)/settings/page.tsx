@@ -278,40 +278,58 @@ export default function SettingsPage() {
               </CardTitle>
             </CardHeader>
             <CardContent className="p-4 sm:p-6">
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-6 items-center">
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 items-center">
                 <div className="p-4 bg-slate-50 rounded-xl border border-slate-200 flex flex-col items-center justify-center text-center">
                   <div className="text-[10px] font-bold text-slate-500 uppercase tracking-wider mb-3">
-                    Official Transparent Logo (Header & Invoices)
+                    Official Bill Lockup (U | Ultimate Graphics)
                   </div>
-                  <div className="p-4 bg-white rounded-xl shadow-xs border border-slate-100 flex items-center justify-center min-h-[70px]">
+                  <div className="p-3 bg-white rounded-xl shadow-xs border border-slate-100 flex items-center justify-center min-h-[70px] w-full">
                     <Image
-                      src="/logos/main-logo.png"
-                      alt="Ultimate Graphics Horizontal Logo"
-                      width={220}
-                      height={60}
-                      className="h-12 w-auto object-contain"
+                      src="/logos/bill-lockup-logo.png"
+                      alt="UG Bill Lockup Logo"
+                      width={260}
+                      height={50}
+                      className="h-10 w-auto object-contain"
                     />
                   </div>
                   <span className="text-[11px] text-slate-500 mt-2.5 font-mono">
-                    /logos/main-logo.png
+                    /logos/bill-lockup-logo.png
                   </span>
                 </div>
 
                 <div className="p-4 bg-slate-50 rounded-xl border border-slate-200 flex flex-col items-center justify-center text-center">
                   <div className="text-[10px] font-bold text-slate-500 uppercase tracking-wider mb-3">
-                    Official Monogram & App Icon
+                    Official Monogram Symbol (U)
                   </div>
-                  <div className="p-3 bg-white rounded-xl shadow-xs border border-slate-100 flex items-center justify-center min-h-[70px]">
+                  <div className="p-3 bg-white rounded-xl shadow-xs border border-slate-100 flex items-center justify-center min-h-[70px] w-full">
                     <Image
-                      src="/logos/app-icon-512.png"
-                      alt="Ultimate Graphics App Icon"
-                      width={52}
-                      height={52}
-                      className="h-13 w-13 rounded-xl object-contain shadow-xs"
+                      src="/logos/symbol-logo.png"
+                      alt="UG Symbol Logo"
+                      width={70}
+                      height={40}
+                      className="h-10 w-auto object-contain"
                     />
                   </div>
                   <span className="text-[11px] text-slate-500 mt-2.5 font-mono">
-                    /logos/app-icon-512.png
+                    /logos/symbol-logo.png
+                  </span>
+                </div>
+
+                <div className="p-4 bg-slate-50 rounded-xl border border-slate-200 flex flex-col items-center justify-center text-center">
+                  <div className="text-[10px] font-bold text-slate-500 uppercase tracking-wider mb-3">
+                    Official Typography Banner
+                  </div>
+                  <div className="p-3 bg-white rounded-xl shadow-xs border border-slate-100 flex items-center justify-center min-h-[70px] w-full">
+                    <Image
+                      src="/logos/bill-logo.png"
+                      alt="UG Banner Logo"
+                      width={200}
+                      height={40}
+                      className="h-10 w-auto object-contain"
+                    />
+                  </div>
+                  <span className="text-[11px] text-slate-500 mt-2.5 font-mono">
+                    /logos/bill-logo.png
                   </span>
                 </div>
               </div>
