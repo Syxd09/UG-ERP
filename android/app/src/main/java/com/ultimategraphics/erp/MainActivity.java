@@ -35,13 +35,11 @@ import androidx.activity.OnBackPressedCallback;
 import androidx.activity.result.ActivityResultLauncher;
 import androidx.activity.result.contract.ActivityResultContracts;
 import androidx.appcompat.app.AppCompatActivity;
-import androidx.swiperefreshlayout.widget.SwipeRefreshLayout;
 
 public class MainActivity extends AppCompatActivity {
 
     private WebView webView;
     private ProgressBar progressBar;
-    private SwipeRefreshLayout swipeRefresh;
     private LinearLayout offlineContainer;
     private Button btnRetry;
 
@@ -70,25 +68,8 @@ public class MainActivity extends AppCompatActivity {
     private void initViews() {
         webView = findViewById(R.id.webView);
         progressBar = findViewById(R.id.progressBar);
-        swipeRefresh = findViewById(R.id.swipeRefresh);
         offlineContainer = findViewById(R.id.offlineContainer);
         btnRetry = findViewById(R.id.btnRetry);
-
-        swipeRefresh.setColorSchemeResources(
-                R.color.accent_cyan,
-                R.color.accent_rose,
-                R.color.accent_orange
-        );
-
-        swipeRefresh.setOnRefreshListener(() -> {
-            if (isNetworkAvailable()) {
-                showOfflineView(false);
-                webView.reload();
-            } else {
-                swipeRefresh.setRefreshing(false);
-                showOfflineView(true);
-            }
-        });
 
         btnRetry.setOnClickListener(v -> {
             if (isNetworkAvailable()) {
@@ -138,10 +119,14 @@ public class MainActivity extends AppCompatActivity {
         settings.setAllowContentAccess(true);
         settings.setMediaPlaybackRequiresUserGesture(false);
 
-        // Mobile optimizations
+        // Mobile optimizations & prevent accidental scroll-reloading
         settings.setCacheMode(WebSettings.LOAD_DEFAULT);
         String customUA = settings.getUserAgentString() + " UltimateGraphicsApp/1.0 (Android)";
         settings.setUserAgentString(customUA);
+
+        webView.setOverScrollMode(View.OVER_SCROLL_NEVER);
+        webView.setVerticalScrollBarEnabled(false);
+        webView.setHorizontalScrollBarEnabled(false);
 
         CookieManager.getInstance().setAcceptCookie(true);
         CookieManager.getInstance().setAcceptThirdPartyCookies(webView, true);
@@ -157,7 +142,6 @@ public class MainActivity extends AppCompatActivity {
                     progressBar.setProgress(newProgress);
                 } else {
                     progressBar.setVisibility(View.GONE);
-                    swipeRefresh.setRefreshing(false);
                 }
             }
 
@@ -191,7 +175,6 @@ public class MainActivity extends AppCompatActivity {
             public void onPageFinished(WebView view, String url) {
                 super.onPageFinished(view, url);
                 progressBar.setVisibility(View.GONE);
-                swipeRefresh.setRefreshing(false);
 
                 // Inject hook to capture window.print() and route to native Android PrintManager
                 view.loadUrl("javascript:(function() {" +
@@ -284,7 +267,7 @@ public class MainActivity extends AppCompatActivity {
 
     private void showOfflineView(boolean show) {
         offlineContainer.setVisibility(show ? View.VISIBLE : View.GONE);
-        swipeRefresh.setVisibility(show ? View.GONE : View.VISIBLE);
+        webView.setVisibility(show ? View.GONE : View.VISIBLE);
     }
 
     public void printDocument() {

@@ -16,19 +16,14 @@
         android:visibility="gone"
         app:layout_constraintTop_toTopOf="parent" />
 
-    <androidx.swiperefreshlayout.widget.SwipeRefreshLayout
-        android:id="@+id/swipeRefresh"
+    <!-- Direct native WebView without SwipeRefreshLayout to prevent accidental reload on scroll -->
+    <WebView
+        android:id="@+id/webView"
         android:layout_width="match_parent"
         android:layout_height="0dp"
+        android:overScrollMode="never"
         app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintTop_toBottomOf="@id/progressBar">
-
-        <WebView
-            android:id="@+id/webView"
-            android:layout_width="match_parent"
-            android:layout_height="match_parent" />
-
-    </androidx.swiperefreshlayout.widget.SwipeRefreshLayout>
+        app:layout_constraintTop_toBottomOf="@id/progressBar" />
 
     <!-- Offline / Error Container -->
     <LinearLayout
@@ -62,19 +57,20 @@
             android:layout_marginTop="8dp"
             android:gravity="center"
             android:text="@string/offline_message"
-            android:textColor="#94A3B8"
+            android:textColor="@color/slate_400"
             android:textSize="14sp" />
 
-        <com.google.android.material.button.MaterialButton
+        <Button
             android:id="@+id/btnRetry"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginTop="24dp"
             android:backgroundTint="@color/accent_cyan"
+            android:paddingStart="32dp"
+            android:paddingEnd="32dp"
             android:text="@string/retry"
             android:textColor="@color/primary"
-            android:textStyle="bold"
-            app:cornerRadius="12dp" />
+            android:textStyle="bold" />
 
     </LinearLayout>
 

@@ -191,6 +191,122 @@ export function DocumentEditor({
   const [mobileTab, setMobileTab] = useState<"edit" | "preview">("edit");
   const [submitting, setSubmitting] = useState(false);
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
+  const [restoredDraftNotice, setRestoredDraftNotice] = useState(false);
+
+  // Restore local draft if user previously entered data on this device
+  useEffect(() => {
+    if (!initialData?.id && typeof window !== "undefined") {
+      try {
+        const raw = localStorage.getItem("ug_active_bill_draft");
+        if (raw) {
+          const draft = JSON.parse(raw);
+          if (
+            Date.now() - draft.savedAt < 24 * 60 * 60 * 1000 &&
+            (draft.customerName || draft.items?.length > 0 || draft.projectName)
+          ) {
+            if (draft.docType) setDocType(draft.docType);
+            if (draft.customerName) setCustomerName(draft.customerName);
+            if (draft.customerId) setCustomerId(draft.customerId);
+            if (draft.customerContactPerson) setCustomerContactPerson(draft.customerContactPerson);
+            if (draft.customerEmail) setCustomerEmail(draft.customerEmail);
+            if (draft.customerPhone) setCustomerPhone(draft.customerPhone);
+            if (draft.customerGstin) setCustomerGstin(draft.customerGstin);
+            if (draft.customerBillingAddress) setCustomerBillingAddress(draft.customerBillingAddress);
+            if (draft.customerShippingAddress) setCustomerShippingAddress(draft.customerShippingAddress);
+            if (draft.placeOfSupplyState) setPlaceOfSupplyState(draft.placeOfSupplyState);
+            if (draft.placeOfSupplyCode) setPlaceOfSupplyCode(draft.placeOfSupplyCode);
+            if (draft.projectName) setProjectName(draft.projectName);
+            if (draft.projectLocation) setProjectLocation(draft.projectLocation);
+            if (draft.siteAddress) setSiteAddress(draft.siteAddress);
+            if (draft.items && draft.items.length > 0) setItems(draft.items);
+            if (draft.paymentTerms) setPaymentTerms(draft.paymentTerms);
+            if (draft.notes) setNotes(draft.notes);
+            if (draft.termsAndConditions) setTermsAndConditions(draft.termsAndConditions);
+            setRestoredDraftNotice(true);
+          }
+        }
+      } catch (e) {
+        // ignore
+      }
+    }
+  }, [initialData]);
+
+  // Auto-save local draft
+  useEffect(() => {
+    if (!initialData?.id && typeof window !== "undefined") {
+      if (customerName || items.length > 0 || projectName) {
+        try {
+          const draft = {
+            docType,
+            customerName,
+            customerId,
+            customerContactPerson,
+            customerEmail,
+            customerPhone,
+            customerGstin,
+            customerBillingAddress,
+            customerShippingAddress,
+            placeOfSupplyState,
+            placeOfSupplyCode,
+            projectName,
+            projectLocation,
+            siteAddress,
+            items,
+            docDiscountType,
+            docDiscountValue,
+            paymentTerms,
+            notes,
+            termsAndConditions,
+            savedAt: Date.now(),
+          };
+          localStorage.setItem("ug_active_bill_draft", JSON.stringify(draft));
+        } catch (e) {
+          // ignore
+        }
+      }
+    }
+  }, [
+    initialData,
+    docType,
+    customerName,
+    customerId,
+    customerContactPerson,
+    customerEmail,
+    customerPhone,
+    customerGstin,
+    customerBillingAddress,
+    customerShippingAddress,
+    placeOfSupplyState,
+    placeOfSupplyCode,
+    projectName,
+    projectLocation,
+    siteAddress,
+    items,
+    docDiscountType,
+    docDiscountValue,
+    paymentTerms,
+    notes,
+    termsAndConditions,
+  ]);
+
+  const clearDraft = () => {
+    if (typeof window !== "undefined") {
+      localStorage.removeItem("ug_active_bill_draft");
+    }
+    setCustomerName("");
+    setCustomerId("");
+    setCustomerContactPerson("");
+    setCustomerEmail("");
+    setCustomerPhone("");
+    setCustomerGstin("");
+    setCustomerBillingAddress("");
+    setCustomerShippingAddress("");
+    setProjectName("");
+    setProjectLocation("");
+    setSiteAddress("");
+    setItems([]);
+    setRestoredDraftNotice(false);
+  };
 
   useEffect(() => {
     if (typeof window !== "undefined" && window.innerWidth < 768) {
@@ -448,6 +564,9 @@ export function DocumentEditor({
         return;
       }
 
+      if (typeof window !== "undefined") {
+        localStorage.removeItem("ug_active_bill_draft");
+      }
       router.push(`/documents/${json.data.id}`);
       router.refresh();
     } catch (err: any) {
@@ -548,6 +667,22 @@ export function DocumentEditor({
           {errorMessage && (
             <div className="p-3 bg-rose-50 border border-rose-200 rounded-md text-rose-600 text-xs">
               {errorMessage}
+            </div>
+          )}
+
+          {restoredDraftNotice && (
+            <div className="p-3 bg-cyan-50 border border-cyan-200 rounded-lg flex items-center justify-between text-xs text-cyan-900 shadow-xs">
+              <div className="flex items-center gap-2">
+                <Sparkles className="w-4 h-4 text-cyan-600 shrink-0" />
+                <span>Restored your unfinished bill draft on this device.</span>
+              </div>
+              <button
+                type="button"
+                onClick={clearDraft}
+                className="text-[11px] font-bold text-rose-600 hover:text-rose-800 ml-3 underline shrink-0"
+              >
+                Clear Draft
+              </button>
             </div>
           )}
 
