@@ -263,28 +263,40 @@ export function InvoiceDocument({ data, id = "printable-invoice-sheet" }: Invoic
   const bank = data.bankSnapshot || {
     accountHolder: "Ultimate Graphics",
     bankName: "HDFC Bank Ltd",
-    accountNumber: "50200012345678",
-    ifsc: "HDFC0000142",
-    branch: "Peenya Industrial Area, Bengaluru",
+    accountNumber: "50200120475301",
+    ifsc: "HDFC0011332",
+    branch: "JP NAGAR 9th PHASE BRANCH",
   };
 
   const upi = data.upiSnapshot || {
-    upiId: "ultimategraphics@hdfcbank",
+    upiId: "8050093019@hdfc",
     payeeName: "Ultimate Graphics",
   };
 
   // Generate genuine high-resolution UPI QR Code
   useEffect(() => {
     if (upi.upiId) {
-      const upiUrl = `upi://pay?pa=${encodeURIComponent(upi.upiId)}&pn=${encodeURIComponent(
-        upi.payeeName || "Ultimate Graphics"
-      )}&am=${encodeURIComponent(
-        ((data.balanceDue ?? 0) > 0 ? data.balanceDue! : data.totalAmount).toFixed(2)
-      )}&cu=INR&tn=${encodeURIComponent(data.documentNumber || "Bill Settlement")}`;
+      const cleanUpiId = upi.upiId.trim();
+      const payeeName = (upi.payeeName || "Ultimate Graphics").trim();
+      const amountToPay = (data.balanceDue ?? 0) > 0 ? data.balanceDue! : (data.totalAmount ?? 0);
+
+      // NPCI standard UPI Payment URI
+      let upiUrl = `upi://pay?pa=${encodeURIComponent(cleanUpiId)}&pn=${encodeURIComponent(payeeName)}&cu=INR`;
+
+      // Include amount if greater than 0
+      if (amountToPay > 0) {
+        upiUrl += `&am=${amountToPay.toFixed(2)}`;
+      }
+
+      // Include transaction note / invoice reference
+      if (data.documentNumber) {
+        upiUrl += `&tn=${encodeURIComponent(data.documentNumber)}`;
+      }
 
       QRCode.toDataURL(upiUrl, {
-        width: 180,
+        width: 200,
         margin: 1,
+        errorCorrectionLevel: "M",
         color: {
           dark: "#0F172A",
           light: "#FFFFFF",
@@ -843,10 +855,10 @@ export function InvoiceDocument({ data, id = "printable-invoice-sheet" }: Invoic
                           <Image
                             src={qrCodeUrl}
                             alt="UPI Payment QR"
-                            width={72}
-                            height={72}
+                            width={80}
+                            height={80}
                             unoptimized
-                            className="w-16 h-16 object-contain"
+                            className="w-[72px] h-[72px] object-contain"
                           />
                           <div className="text-[7px] font-black text-slate-700 uppercase tracking-widest mt-0.5">
                             Scan to Pay

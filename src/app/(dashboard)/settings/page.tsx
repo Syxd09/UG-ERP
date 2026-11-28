@@ -49,13 +49,13 @@ export default function SettingsPage() {
   const [bankForm, setBankForm] = useState({
     accountHolder: "Ultimate Graphics",
     bankName: "HDFC Bank Ltd",
-    accountNumber: "50200012345678",
-    ifsc: "HDFC0000142",
-    branch: "Peenya Industrial Area, Bengaluru",
+    accountNumber: "50200120475301",
+    ifsc: "HDFC0011332",
+    branch: "JP NAGAR 9th PHASE BRANCH",
   });
 
   const [upiForm, setUpiForm] = useState({
-    upiId: "ultimategraphics@hdfcbank",
+    upiId: "8050093019@hdfc",
     payeeName: "Ultimate Graphics",
   });
 
